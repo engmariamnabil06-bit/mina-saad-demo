@@ -225,7 +225,7 @@ section{position:relative}
 .hero-fig2 .orb{position:absolute;bottom:1%;width:80%;aspect-ratio:1;border-radius:50%;border:1px dashed rgba(180,134,44,.4);animation:spin 70s linear infinite}
 .hero-fig2 .orb.b{width:58%;border-style:solid;border-color:rgba(124,47,28,.18);animation-duration:50s;animation-direction:reverse}
 @keyframes spin{to{transform:rotate(360deg)}}
-.hero-fig2 img{position:relative;z-index:2;height:clamp(330px,42vw,500px);width:auto;filter:drop-shadow(0 30px 34px rgba(35,26,16,.32));-webkit-mask-image:linear-gradient(#000 88%,transparent 100%);mask-image:linear-gradient(#000 88%,transparent 100%)}
+.hero-fig2 img{position:relative;z-index:2;height:clamp(330px,42vw,500px);width:auto;-webkit-mask-image:linear-gradient(#000 88%,transparent 100%);mask-image:linear-gradient(#000 88%,transparent 100%)}
 .hero-fig2 .seal{position:absolute;z-index:3;top:2%;inset-inline-end:-2%;background:var(--ox);color:#F7E7C8;border-radius:50%;width:86px;height:86px;display:grid;place-content:center;text-align:center;box-shadow:0 18px 30px -18px rgba(35,26,16,.6)}
 .hero-fig2 .seal b{font-family:var(--serif);font-size:19px;line-height:1}
 .hero-fig2 .seal span{font-size:10.5px;letter-spacing:.06em;opacity:.85}
@@ -305,3 +305,6 @@ section{position:relative}
 /* bidi: keep English sentences and score order correct inside RTL pages */
 .qnum,.q,.fb,.opt>span:last-child,.sec-head p,.note,.b-head h2,.b-head p,.b-side h4{unicode-bidi:plaintext}
 .result .big,.big{direction:ltr;unicode-bidi:isolate}
+
+/* ground shadow (no CSS filter on the cut-out: filters tint the transparent box) */
+.hero-fig2 .gshadow{position:absolute;z-index:1;bottom:4%;width:58%;height:22px;border-radius:50%;background:radial-gradient(ellipse at 50% 50%,rgba(35,26,16,.30),rgba(0,0,0,0) 72%)}
