@@ -3,89 +3,48 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>امتحان التاريخ الوطني — بكالوريا ٢٠٢٧ | مستر مينا سعد فلبس</title>
+<title>امتحان الفصل — اللورد في التاريخ</title>
 <link rel="icon" href="assets/face.jpg">
-<link rel="stylesheet" href="assets/style.css?v=1">
+<link rel="stylesheet" href="assets/style.css?v=2">
+
 </head>
 <body id="top">
-
 <div class="demo">نسخة تجريبية من <b>إديوكوفا</b> — صفحة نموذجية لمستر مينا سعد فلبس، اتعملت لعرض الفكرة ولسه مش منشورة باسمه.</div>
-
 <header class="nav">
   <div class="wrap nav-in">
     <a class="brand" href="index.html"><span class="mark" aria-hidden="true"></span><span><b>اللورد في التاريخ</b><span>مستر مينا سعد فلبس · تاريخ وجغرافيا</span></span></a>
-    <nav class="nav-links"><a href="index.html#timeline">خط الزمن</a><a href="course.html">الكورس</a><a href="lesson.html">درس نموذجي</a><a href="login.html">دخول الطلبة</a></nav>
-    <a class="btn btn-ox" href="course.html">رجوع للكورس</a>
+    <nav class="nav-links">
+      <a href="#timeline">خط الزمن</a>
+      <a href="#exam">الامتحان</a>
+      <a href="#geo">الجغرافيا</a>
+      <a href="#online">أونلاين</a>
+      <a href="teacher.html">لوحة المدرس</a>
+      <a href="exam.html">امتحان</a>
+    </nav>
+    <a class="btn btn-ox" href="login.html">دخول الطلبة</a>
   </div>
 </header>
-
-<section style="padding-top:40px">
-  <div class="wrap" style="max-width:900px">
-    <span class="eyebrow">امتحان · بكالوريا ٢٠٢٧</span>
-    <h1 style="font-size:clamp(25px,3.6vw,38px);margin-top:8px">امتحان التاريخ الوطني</h1>
-    <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:14px">
-      <div class="timer" id="timer" data-min="30">⏱ <span>30:00</span><small>دقيقة</small></div>
-      <span class="mini">٤ اختيار من متعدد + سؤالين مقالي · ٥٠٪ مقالي و٥٠٪ اختيار من متعدد · إجابة نموذجية بعد التسليم</span>
+<section style="padding-top:44px">
+  <div class="wrap">
+    <div class="sec-head" style="margin-bottom:22px">
+      <span class="eyebrow">امتحان الفصل</span>
+      <h2>منهج التاريخ الوطني — أسئلة على الفصول</h2>
+      <p>امتحان قصير على المنهج وبدايات الاستقلال. جاوب وسلّم، والتصحيح والإجابة الصح لكل سؤال بتظهر على طول.</p>
     </div>
-
-    <h2 style="font-size:21px;margin:28px 0 14px">أولًا: اختيار من متعدد</h2>
-    <div class="qa" data-mcq>
-      <div class="q">١. أي مما يلي ليس من تحفظات تصريح ٢٨ فبراير ١٩٢٢؟</div>
-      <div class="opts">
-        <div class="opt"><span class="k">أ</span>أمن المواصلات في مصر</div>
-        <div class="opt"><span class="k">ب</span>الدفاع عن مصر وقناة السويس</div>
-        <div class="opt"><span class="k">ج</span>حماية المصالح الأجنبية والأقليات</div>
-        <div class="opt" data-ok="1"><span class="k">د</span>الجلاء الكامل عن مصر</div>
-      </div>
-      <div class="fb mini" style="display:none;margin-top:10px;font-weight:700;color:#963A23"></div>
+    <div class="exam-head">
+      <div class="progress"><i id="exam-progress"></i></div>
+      <div class="timer" id="timer" data-min="15"><small>الوقت</small><span>15:00</span></div>
     </div>
-    <div class="qa" data-mcq>
-      <div class="q">٢. ثورة ١٩١٩ اشتعلت مباشرة بعد…</div>
-      <div class="opts">
-        <div class="opt" data-ok="1"><span class="k">أ</span>نفي سعد زغلول ورفاقه إلى مالطا</div>
-        <div class="opt"><span class="k">ب</span>إعلان الحماية البريطانية</div>
-        <div class="opt"><span class="k">ج</span>صدور تصريح ٢٨ فبراير</div>
-        <div class="opt"><span class="k">د</span>توقيع معاهدة ١٩٣٦</div>
-      </div>
-      <div class="fb mini" style="display:none;margin-top:10px;font-weight:700;color:#963A23"></div>
+    <div id="exam-app"></div>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:18px">
+      <button class="btn btn-ox" id="exam-submit" type="button">سلّم الامتحان</button>
+      <button class="btn btn-line" id="exam-again" type="button">أعد المحاولة</button>
     </div>
-    <div class="qa" data-mcq>
-      <div class="q">٣. الوفد المصري اتشكّل في سنة…</div>
-      <div class="opts">
-        <div class="opt"><span class="k">أ</span>١٩١٤</div>
-        <div class="opt" data-ok="1"><span class="k">ب</span>١٩١٨</div>
-        <div class="opt"><span class="k">ج</span>١٩٢٢</div>
-        <div class="opt"><span class="k">د</span>١٩٣٦</div>
-      </div>
-      <div class="fb mini" style="display:none;margin-top:10px;font-weight:700;color:#963A23"></div>
-    </div>
-    <div class="qa" data-mcq>
-      <div class="q">٤. حرب أكتوبر ١٩٧٣ في المنهج بتتدرس كـ…</div>
-      <div class="opts">
-        <div class="opt"><span class="k">أ</span>حرب دفاعية بدون تخطيط</div>
-        <div class="opt" data-ok="1"><span class="k">ب</span>تخطيط استراتيجي لعبور القناة واسترداد الأرض</div>
-        <div class="opt"><span class="k">ج</span>معركة بحرية</div>
-        <div class="opt"><span class="k">د</span>اتفاق دبلوماسي بدون قتال</div>
-      </div>
-      <div class="fb mini" style="display:none;margin-top:10px;font-weight:700;color:#963A23"></div>
-    </div>
-
-    <h2 style="font-size:21px;margin:28px 0 14px">ثانيًا: أسئلة مقالية</h2>
-    <div class="card"><h3>السؤال الأول</h3><p>اشرح أثر ثورة ١٩١٩ على الحركة الوطنية المصرية.</p></div>
-    <div class="card" style="margin-top:12px"><h3>السؤال التاني</h3><p>قارن بين الحماية البريطانية (١٩١٤) وتصريح ٢٨ فبراير ١٩٢٢.</p></div>
-
-    <div class="card" style="margin-top:20px">
-      <h3>الإجابة النموذجية</h3>
-      <p class="mini" style="margin-top:6px">نقاط التصحيح زي ما بتتكتب في نموذج الإجابة.</p>
-      <button class="btn btn-gold" data-model="m1" style="margin-top:12px">اعرض الإجابة النموذجية</button>
-      <div class="model" id="m1">
-        <p><b>السؤال الأول:</b> خروج المطلب من نطاق النخبة لحركة شعبية واسعة · اشتراك المرأة المصرية في المظاهرات · تحويل الوفد لحزب سياسي منظم بعد الثورة · تصاعد الوعي الوطني في القرى والمدن · فتح باب التفاوض الرسمي مع بريطانيا.</p>
-        <p><b>السؤال التاني:</b> الحماية ١٩١٤ = إدارة بريطانية كاملة للشؤون المصرية وإعلان الحرب والصلح باسم مصر. تصريح ١٩٢٢ = إنهاء الحماية وإعلان استقلال مصر، لكن مع أربع تحفظات (أمن المواصلات، الدفاع وقناة السويس، حماية الأقليات والمصالح الأجنبية، السودان) اللي خلت الاستقلال ناقص.</p>
-      </div>
-    </div>
+    <div class="result" id="exam-result"><div class="big">0 / 6</div><div class="sub"></div><div class="bar"><i></i></div></div>
+    <div class="note" style="margin-top:22px">أسئلة نموذجية على المنهج، بنفس شكل امتحان البكالوريا. مفيش هنا نتيجة محفوظة ولا بيانات طلبة.</div>
   </div>
 </section>
-
+<script>window.EXAM={"minutes": 15, "questions": [{"q": "المنهج الجديد للتاريخ الوطني للصف الثاني الثانوي بيتكوّن من كام فصل؟", "opts": ["٤ فصول", "٣ فصول", "٥ فصول", "٦ فصول"], "a": 0, "why": "المنهج أربع فصول و١٤ درس، وده اللي ماشي عليه الترتيب في المنصة."}, {"q": "ثورة ١٩١٩ قامت في سنة؟", "opts": ["١٩١٩", "١٩٢٢", "١٩٣٦", "١٩٥٢"], "a": 0, "why": "الثورة قامت سنة ١٩١٩، وبعدها تصريح ١٩٢٢ ودستور ١٩٢٣."}, {"q": "تصريح ٢٨ فبراير صدر في سنة؟", "opts": ["١٩٢٢", "١٩١٩", "١٩٢٣", "١٩٣٦"], "a": 0, "why": "التصريح صدر ٢٨ فبراير ١٩٢٢، وهو أول خطوة رسمية بعد الثورة."}, {"q": "نسبة الجزء المقالي في امتحان البكالوريا للتاريخ؟", "opts": ["٥٠٪", "٣٠٪", "٧٠٪", "٤٠٪"], "a": 0, "why": "الامتحان ٥٠٪ مقالي و٥٠٪ اختيار من متعدد، مع شرط حضور ٨٠٪."}, {"q": "شرط الحضور لدخول امتحان البكالوريا؟", "opts": ["٨٠٪", "٦٠٪", "٩٠٪", "٧٥٪"], "a": 0, "why": "شرط الحضور ٨٠٪ من الحصص."}, {"q": "الفصل اللي بيتكلم عن بناء الدولة المصرية الحديثة هو؟", "opts": ["الفصل الثاني", "الفصل الأول", "الفصل الثالث", "الفصل الرابع"], "a": 0, "why": "الفصل الثاني اسمه «بناء الدولة المصرية الحديثة» وفيه ٤ دروس."}]};</script>
 <footer class="sf" id="site-footer">
   <div class="sf-wrap">
     <div class="sf-grid">
@@ -111,7 +70,6 @@
     <div class="sf-legal">© 2026 اللورد في التاريخ — مستر مينا سعد فلبس. كل الحقوق محفوظة.<a class="sf-top" href="#top">لأعلى الصفحة ↑</a></div>
   </div>
 </footer>
-
 <script src="assets/app.js"></script>
 </body>
 </html>
